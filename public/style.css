@@ -1,0 +1,141 @@
+/* ───────── 색상 : site/site.json 의 theme 값이 자동으로 들어갑니다 ───────── */
+:root {
+  --primary: #a78bfa;
+  --accent: #f5c46b;
+  --bg: #2e2560;
+  --text: #f4f1ff;
+  --muted: #b9b3d6;
+  --card: rgba(255, 255, 255, .06);
+  --line: rgba(255, 255, 255, .12);
+  font-family: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; color: var(--text); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+  background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--primary) 35%, transparent), transparent 70%), var(--bg);
+  -webkit-font-smoothing: antialiased; }
+button, input, textarea { font: inherit; color: inherit; }
+
+/* 반짝이는 별 배경 */
+.stars { position: fixed; inset: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 30%, #fff, transparent), radial-gradient(1px 1px at 85% 65%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 50%, #fff, transparent), radial-gradient(1.5px 1.5px at 20% 55%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 10%, #fff, transparent), radial-gradient(1px 1px at 60% 90%, #fff, transparent);
+  animation: twinkle 6s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .25; } }
+
+.wrap { position: relative; max-width: 560px; margin: 0 auto; padding: 28px 16px 40px; }
+
+/* 상단 */
+.hero { text-align: center; margin-bottom: 18px; }
+.moon { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 44px;
+  background: radial-gradient(circle at 35% 35%, #fff7da, var(--accent) 60%, color-mix(in srgb, var(--accent) 60%, #000));
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 60%, transparent); }
+.hero h1 { margin: 0; font-family: "Noto Serif KR", serif; font-size: 32px; font-weight: 900; letter-spacing: -.02em; }
+.tagline { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.date { margin: 10px auto 0; display: inline-block; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--accent); }
+
+.notice { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; background: rgba(245, 196, 107, .12); color: var(--accent); }
+.notice.error { background: rgba(229, 72, 77, .15); color: #ffb4b6; }
+
+/* 탭 */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 5px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); margin-bottom: 12px; }
+.tabs button { border: 0; background: transparent; padding: 10px 4px; border-radius: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.tabs button.on { background: var(--primary); color: #fff; box-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 45%, transparent); }
+
+/* 입력 */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-bottom: 14px; backdrop-filter: blur(6px); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: block; margin-bottom: 12px; }
+.field span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.field input, .field textarea { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25); color-scheme: dark; }
+.field textarea { resize: none; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+.go { width: 100%; border: 0; border-radius: 14px; padding: 15px; font-size: 17px; font-weight: 900; cursor: pointer; color: #1a1330;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--primary))); box-shadow: 0 6px 24px color-mix(in srgb, var(--accent) 35%, transparent); }
+.go:disabled { opacity: .6; cursor: wait; }
+.go.small { padding: 11px; font-size: 15px; }
+.privacy { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+/* 결과 */
+.result { animation: rise .6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.result-card { background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 22%, transparent), rgba(255, 255, 255, .04));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 24px; padding: 22px 20px; margin-bottom: 14px; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.headline { margin: 4px 0 6px; text-align: center; font-family: "Noto Serif KR", serif; font-size: 24px; line-height: 1.35; color: var(--accent); }
+.summary { text-align: center; margin: 0 0 16px; }
+.score-big { display: grid; place-items: center; width: 120px; height: 120px; margin: 6px auto 14px; border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), rgba(255, 255, 255, .1) 0); }
+.score-big b { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--bg); font-size: 30px; font-weight: 900; }
+.score-big b small { font-size: 12px; color: var(--muted); font-weight: 500; display: block; line-height: 1; }
+.rows { display: grid; gap: 12px; }
+.row-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
+.bar { height: 7px; margin: 5px 0 4px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0; transition: width 1s ease; }
+.row p { margin: 0; font-size: 14px; color: #e5e0fa; }
+.lucky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.lucky div { text-align: center; padding: 10px 6px; border-radius: 14px; background: rgba(0, 0, 0, .25); font-size: 12px; color: var(--muted); }
+.lucky b { display: block; font-size: 17px; color: var(--text); }
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(255, 255, 255, .5); }
+.advice { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(245, 196, 107, .12); color: var(--accent); font-weight: 700; font-size: 14.5px; }
+.meta { margin-top: 10px; text-align: right; font-size: 11px; color: var(--muted); }
+
+/* 타로 카드 */
+.tarot-card { width: 150px; height: 230px; margin: 8px auto 16px; perspective: 900px; }
+.tarot-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: flip 1.1s .2s ease forwards; transform: rotateY(180deg); }
+@keyframes flip { to { transform: rotateY(0); } }
+.tarot-face, .tarot-back { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; display: grid; place-items: center; text-align: center; padding: 12px; }
+.tarot-face { background: linear-gradient(160deg, #2a1f55, #120c28); border: 2px solid var(--accent); }
+.tarot-face .emoji { font-size: 56px; }
+.tarot-face b { font-family: "Noto Serif KR", serif; color: var(--accent); }
+.tarot-face small { color: var(--muted); }
+.tarot-face.reversed .emoji { transform: rotate(180deg); }
+.tarot-back { transform: rotateY(180deg); background: repeating-linear-gradient(45deg, var(--primary) 0 8px, color-mix(in srgb, var(--primary) 60%, #000) 8px 16px); border: 2px solid var(--accent); font-size: 40px; }
+.block { margin: 12px 0 0; }
+.block h3 { margin: 0 0 4px; font-size: 14px; color: var(--accent); }
+.block p { margin: 0; font-size: 14.5px; }
+
+.result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.ghost { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 11px; font-weight: 700; cursor: pointer; }
+.ghost:hover { border-color: var(--accent); }
+
+/* 행운 아이템 */
+.shop h2 { margin: 0 0 10px; font-size: 17px; }
+.shop-items { display: grid; gap: 8px; }
+.item { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, .22); text-decoration: none; color: inherit; }
+.item.today { outline: 2px solid var(--accent); }
+.item .ico { font-size: 28px; text-align: center; }
+.item b { display: block; font-size: 15px; }
+.item small { color: var(--muted); }
+.item .buy { font-size: 12px; font-weight: 800; color: #1a1330; background: var(--accent); padding: 5px 10px; border-radius: 999px; }
+.badge { font-size: 11px; color: var(--accent); font-weight: 800; }
+.affiliate { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
+
+.foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+.foot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.powered { opacity: .7; }
+
+/* 덮는 창 */
+.overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(8, 5, 20, .75); backdrop-filter: blur(4px); }
+.loading-box { text-align: center; }
+.orb { width: 90px; height: 90px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--primary) 45%, transparent 70%);
+  box-shadow: 0 0 60px var(--primary); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); box-shadow: 0 0 90px var(--accent); } }
+.modal { width: 100%; max-width: 320px; padding: 22px; border-radius: 22px; background: #1d1640; border: 1px solid var(--line); text-align: center; }
+.modal h3 { margin: 0 0 12px; }
+.qr { display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 10px; }
+.qr svg { width: 220px; height: 220px; }
+.qr-url { font-size: 12px; color: var(--muted); white-space: pre-line; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 20; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #1a1330; font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stars, .orb, .result, .tarot-inner { animation: none; }
+  .tarot-inner { transform: none; }
+  .bar i { transition: none; }
+}
+@media (max-width: 380px) { .field-row { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; } }

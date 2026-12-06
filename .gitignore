@@ -1,0 +1,17 @@
+# 비밀키
+.dev.vars
+.env
+
+# 자동 생성 폴더
+node_modules/
+python_modules/
+.wrangler/
+__pycache__/
+
+# 편집기
+.idea/
+.vscode/
+.DS_Store
+
+# 자동 생성 파일 (site 폴더 내용으로 만들어짐)
+src/site_data.py

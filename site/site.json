@@ -1,0 +1,21 @@
+{
+  "site_name": "고양이 운세",
+  "emoji": "🐱",
+  "tagline": "고양이가 꾹꾹이로 골라 주는 오늘의 운세 · 타로 · 궁합",
+  "fortune_teller": "고양이 점술사",
+  "theme": {
+    "primary": "#a78bfa",
+    "accent": "#f5c46b",
+    "background": "#2e2560"
+  },
+  "menus": ["today", "tarot", "match"],
+  "model": "gpt-6-luna",
+  "share_text": "고양이가 봐 준 내 오늘의 운세 🔮 너도 봐 봐!",
+  "lucky_items": [
+    { "emoji": "🧧", "name": "행운의 빨간 지갑", "desc": "금전운을 채워 주는 빨간색 반지갑", "url": "" },
+    { "emoji": "🕯️", "name": "숙면 아로마 캔들", "desc": "지친 하루를 마무리하는 라벤더 향", "url": "" },
+    { "emoji": "🍀", "name": "네잎클로버 키링", "desc": "가방에 다는 작은 행운", "url": "" },
+    { "emoji": "📒", "name": "감사 일기장", "desc": "좋은 기운을 기록하는 3줄 일기", "url": "" }
+  ],
+  "affiliate_notice": "이 링크를 통해 구매하시면 사이트 운영자가 일정액의 수수료를 받을 수 있습니다."
+}

@@ -1,0 +1,7 @@
+# Windows에서 git clone 해도 스크립트 줄바꿈이 깨지지 않게 (Git Bash 실행 오류 방지)
+*.sh   text eol=lf
+*.py   text eol=lf
+*.sql  text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.json text eol=lf

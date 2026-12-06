@@ -1,0 +1,5 @@
+# 이 파일은 bash scripts/setup.sh 가 .dev.vars 로 복사합니다. 복사된 .dev.vars 에 값을 채우세요.
+# .dev.vars 는 .gitignore 에 포함되어 GitHub에 올라가지 않습니다.
+
+# OpenAI 키 : 비워 두면 AI 없이 코드가 만든 "기본 운세"로 동작합니다
+OPENAI_API_KEY=

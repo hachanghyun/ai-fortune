@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- SITE-META:START (자동 생성 : site/site.json 을 고치세요) -->
+  <title>🐱 고양이 운세</title>
+  <meta name="description" content="고양이가 꾹꾹이로 골라 주는 오늘의 운세 · 타로 · 궁합" />
+  <meta name="theme-color" content="#2e2560" />
+  <meta property="og:title" content="🐱 고양이 운세" />
+  <meta property="og:description" content="고양이가 꾹꾹이로 골라 주는 오늘의 운세 · 타로 · 궁합" />
+  <meta property="og:type" content="website" />
+  <!-- SITE-META:END -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- QR 코드 그리기 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="wrap">
+
+    <header class="hero">
+      <div class="moon" id="hero-emoji">🔮</div>
+      <h1 id="site-name">AI 운세</h1>
+      <p id="tagline" class="tagline"></p>
+      <p id="today-label" class="date"></p>
+    </header>
+    <p id="notice" class="notice" hidden></p>
+
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+
+    <!-- ══════════ 입력 ══════════ -->
+    <form id="form" class="panel">
+      <div class="field-row">
+        <label class="field">
+          <span>닉네임</span>
+          <input id="nickname" type="text" maxlength="10" placeholder="예) 김냥이" autocomplete="nickname" />
+        </label>
+        <label class="field">
+          <span>생년월일</span>
+          <input id="birth" type="date" min="1920-01-01" />
+        </label>
+      </div>
+
+      <label class="field" data-only="tarot">
+        <span>타로에게 물어볼 고민</span>
+        <textarea id="question" rows="2" maxlength="100" placeholder="예) 이번 달 안에 이직을 결심해도 될까요?"></textarea>
+      </label>
+
+      <div class="field-row" data-only="match">
+        <label class="field">
+          <span>상대 닉네임</span>
+          <input id="nickname2" type="text" maxlength="10" placeholder="예) 박거북" />
+        </label>
+        <label class="field">
+          <span>상대 생년월일</span>
+          <input id="birth2" type="date" min="1920-01-01" />
+        </label>
+      </div>
+
+      <button id="go" class="go" type="submit">오늘의 운세 보기</button>
+      <p class="privacy">입력한 정보는 운세 계산에만 쓰고 저장하지 않아요.</p>
+    </form>
+
+    <!-- ══════════ 결과 ══════════ -->
+    <section id="result" class="result" hidden aria-live="polite"></section>
+
+    <!-- ══════════ 오늘의 행운 아이템 ══════════ -->
+    <section id="lucky-shop" class="panel shop" hidden>
+      <h2>🍀 오늘의 행운 아이템</h2>
+      <div id="shop-items" class="shop-items"></div>
+      <p id="affiliate-notice" class="affiliate"></p>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-actions">
+        <button id="qr-btn" type="button" class="ghost">📱 QR로 공유</button>
+        <button id="copy-btn" type="button" class="ghost">🔗 링크 복사</button>
+      </div>
+      <p>재미로 보는 운세입니다. 중요한 결정은 스스로 · 전문가와 함께 내려 주세요.</p>
+      <p class="powered">Cloudflare Workers · OpenAI API</p>
+    </footer>
+  </main>
+
+  <!-- 운세 보는 중 -->
+  <div id="loading" class="overlay" hidden>
+    <div class="loading-box">
+      <div class="orb"></div>
+      <p id="loading-text">별의 움직임을 읽는 중…</p>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div id="qr-modal" class="overlay" hidden>
+    <div class="modal">
+      <h3>친구에게 보여 주세요</h3>
+      <div id="qr" class="qr"></div>
+      <p id="qr-url" class="qr-url"></p>
+      <button id="qr-close" type="button" class="go small">닫기</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
