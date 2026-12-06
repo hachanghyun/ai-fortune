@@ -7,6 +7,8 @@
 //   - dev.sh 실행 중에 site 폴더 파일을 저장하면 자동으로 다시 실행됩니다.
 //   - 직접 실행 : node scripts/build-site.js
 // ─────────────────────────────────────────────────────────────
+
+//배포테스트
 const fs = require("fs");
 const path = require("path");
 
