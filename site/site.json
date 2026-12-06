@@ -1,8 +1,8 @@
 {
-  "site_name": "고양이 운세",
-  "emoji": "🐱",
-  "tagline": "고양이가 꾹꾹이로 골라 주는 오늘의 운세 · 타로 · 궁합",
-  "fortune_teller": "고양이 점술사",
+  "site_name": "토끼 운세",
+  "emoji": "🐰",
+  "tagline": "토끼가 깡총깡총 뛰어와 알려 주는 오늘의 운세 · 타로 · 궁합",
+  "fortune_teller": "토끼 점술사",
   "theme": {
     "primary": "#a78bfa",
     "accent": "#f5c46b",
@@ -10,7 +10,7 @@
   },
   "menus": ["today", "tarot", "match"],
   "model": "gpt-6-luna",
-  "share_text": "고양이가 봐 준 내 오늘의 운세 🔮 너도 봐 봐!",
+  "share_text": "토끼가 봐 준 내 오늘의 운세 🔮 너도 봐 봐!",
   "lucky_items": [
     { "emoji": "🧧", "name": "행운의 빨간 지갑", "desc": "금전운을 채워 주는 빨간색 반지갑", "url": "" },
     { "emoji": "🕯️", "name": "숙면 아로마 캔들", "desc": "지친 하루를 마무리하는 라벤더 향", "url": "" },
